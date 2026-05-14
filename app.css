@@ -1,0 +1,157 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+  
+  body{
+    display:flex;
+    height:100vh;
+    overflow:hidden;
+  
+    background:#020617;
+    font-family:'Poppins',sans-serif;
+    color:white;
+  }
+  
+  .sidebar{
+    width:360px;
+  
+    background:rgba(255,255,255,0.05);
+  
+    backdrop-filter:blur(20px);
+  
+    border-right:1px solid rgba(255,255,255,0.1);
+  
+    padding:20px;
+  
+    overflow-y:auto;
+  }
+  
+  .sidebar h1{
+    text-align:center;
+    margin-bottom:30px;
+  
+    color:#38bdf8;
+  }
+  
+  .card{
+    background:rgba(255,255,255,0.05);
+  
+    border:1px solid rgba(255,255,255,0.08);
+  
+    border-radius:20px;
+  
+    padding:20px;
+  
+    margin-bottom:20px;
+  }
+  
+  .card h3{
+    margin-bottom:15px;
+  }
+  
+  input{
+    width:100%;
+    padding:14px;
+  
+    border:none;
+    border-radius:12px;
+  
+    margin-bottom:10px;
+  
+    background:#0f172a;
+    color:white;
+  
+    outline:none;
+  }
+  
+  button{
+    width:100%;
+  
+    padding:14px;
+  
+    border:none;
+    border-radius:14px;
+  
+    background:linear-gradient(45deg,#06b6d4,#3b82f6);
+  
+    color:white;
+  
+    font-weight:bold;
+  
+    cursor:pointer;
+  
+    transition:0.3s;
+  }
+  
+  button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 20px #38bdf8;
+  }
+  
+  .solve-btn{
+    margin-top:10px;
+  
+    background:linear-gradient(45deg,#10b981,#059669);
+  }
+  
+  .main{
+    flex:1;
+  
+    position:relative;
+  }
+  
+  #cy{
+    width:100%;
+    height:100%;
+  
+    background-color:#020617;
+  
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  
+    background-size:40px 40px;
+  }
+  
+  .toolbar{
+    position:absolute;
+  
+    bottom:20px;
+    left:50%;
+  
+    transform:translateX(-50%);
+  
+    display:flex;
+    gap:20px;
+  
+    background:rgba(255,255,255,0.05);
+  
+    backdrop-filter:blur(20px);
+  
+    padding:15px 25px;
+  
+    border-radius:20px;
+  }
+  
+  .toolbar button{
+    width:auto;
+    padding:12px 25px;
+  }
+  
+  #output{
+    margin-top:20px;
+  }
+  
+  #steps{
+    margin-top:10px;
+    line-height:1.8;
+  }
+  
+  #finalRE{
+    margin-top:10px;
+    font-size:22px;
+    color:#4ade80;
+    font-weight:bold;
+  }

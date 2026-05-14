@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Automata Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="logo">
+            ⚡ Automata Studio
+        </div>
+
+        <div class="top-actions">
+
+            <button class="nav-btn btn-cyan"
+                    onclick="loadExample()">
+                Load Example
+            </button>
+
+            <button class="nav-btn btn-orange"
+                    onclick="solveArden()">
+                Solve Arden
+            </button>
+
+            <button class="nav-btn btn-blue"
+                    onclick="exportPNG()">
+                Export PNG
+            </button>
+
+            <button class="nav-btn btn-red"
+                    onclick="clearCanvas()">
+                Clear
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <div class="main-container">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="chatbot-box">
+
+                <h3>🤖 AI Assistant</h3>
+
+                <div id="chatMessages"
+                     class="chat-messages">
+
+                    <div class="bot-message">
+
+                        👋 Ask me about:
+                        <br><br>
+
+                        • DFA
+                        <br>
+
+                        • NFA
+                        <br>
+
+                        • Regex
+                        <br>
+
+                        • Language
+                        <br>
+
+                        • Alphabet
+
+                    </div>
+
+                </div>
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask about DFA, NFA..."
+                    onkeydown="
+                        if(event.key==='Enter')
+                        sendChat()
+                    "
+                >
+
+                <button
+                    onclick="sendChat()"
+                    class="btn-cyan full-btn">
+
+                    Send
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- GRAPH -->
+        <main id="cy"></main>
+
+    </div>
+
+
+    <!-- FOOTER CONTROL PANEL -->
+    <footer class="bottom-panel">
+
+        <!-- ADD STATE -->
+        <div class="panel-card">
+
+            <h3>State</h3>
+
+            <input type="text"
+                   id="stateName"
+                   placeholder="State Name">
+
+            <button class="btn-blue full-btn"
+                    onclick="addState()">
+
+                Add State
+
+            </button>
+
+        </div>
+
+
+        <!-- ADD TRANSITION -->
+        <div class="panel-card">
+
+            <h3>Transition</h3>
+
+            <input type="text"
+                   id="fromState"
+                   placeholder="From">
+
+            <input type="text"
+                   id="toState"
+                   placeholder="To">
+
+            <input type="text"
+                   id="symbol"
+                   placeholder="Symbol">
+
+            <button class="btn-green full-btn"
+                    onclick="addTransition()">
+
+                Add Transition
+
+            </button>
+
+        </div>
+
+
+        <!-- START / FINAL -->
+        <div class="panel-card">
+
+            <h3>States</h3>
+
+            <input type="text"
+                   id="startState"
+                   placeholder="Start State">
+
+            <input type="text"
+                   id="finalState"
+                   placeholder="Final State">
+
+            <button class="btn-purple full-btn"
+                    onclick="addFinal()">
+
+                Mark Final
+
+            </button>
+
+        </div>
+
+
+        <!-- STRING TESTER -->
+        <div class="panel-card">
+
+            <h3>🧪 String Tester</h3>
+
+            <input
+                type="text"
+                id="testString"
+                placeholder="Enter string"
+            >
+
+            <button
+                class="btn-green full-btn"
+                onclick="testString()">
+
+                Test String
+
+            </button>
+
+            <div id="testResult"></div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+
+<!-- SCRIPT -->
+
+<script src="script.js"></script>
+
+</html>
